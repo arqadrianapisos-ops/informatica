@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Entrenamiento Trackpad</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f5f5f5;
+}
+
+h1 { color: #333; }
+
+.box {
+  width: 300px;
+  height: 200px;
+  background: #ccc;
+  margin: 20px auto;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  background: green;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.scroll-box {
+  width: 300px;
+  height: 150px;
+  overflow: auto;
+  background: white;
+  margin: 20px auto;
+  padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Entrenamiento Trackpad</h1>
+
+<!-- EJERCICIO 1 -->
+<h2>1. Mover el cursor</h2>
+<div class="box">
+  Mové el cursor acá
+</div>
+
+<!-- EJERCICIO 2 -->
+<h2>2. Hacer clic</h2>
+<div class="button" onclick="clic()">
+  HACÉ CLIC
+</div>
+
+<p id="resultado"></p>
+
+<!-- EJERCICIO 3 -->
+<h2>3. Scroll</h2>
+<div class="scroll-box">
+  <p>Deslizá dos dedos para bajar</p>
+  <p style="margin-top:200px;">Ahora subí</p>
+</div>
+
+<!-- CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let puntos = 0;
+
+function clic() {
+
+  // 🔴 BLOQUEA después de 3
+  if (puntos >= 3) return;
+
+  puntos++;
+
+  let mensaje = "";
+
+  if (puntos === 1) mensaje = "¡Bien!";
+  else if (puntos === 2) mensaje = "¡Muy bien!";
+  else mensaje = "¡Excelente!";
+
+  document.getElementById("resultado").innerHTML =
+    mensaje + " ⭐ Puntos: " + puntos;
+
+  // cambiar color
+  const boton = document.querySelector(".button");
+  boton.style.background = "#4CAF50";
+
+  setTimeout(() => {
+    boton.style.background = "green";
+  }, 300);
+
+  // confetti 🎉
+  confetti({
+    particleCount: 80,
+    spread: 90,
+    origin: { y: 0.6 }
+  });
+
+  // 🟣 mensaje final
+  if (puntos >= 3) {
+    document.getElementById("resultado").innerHTML =
+      "🎉 ¡Ejercicio completado!";
+    boton.style.background = "gray";
+  }
+}
+</script>
+
+</body>
+</html>
