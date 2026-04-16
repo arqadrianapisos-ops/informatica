@@ -2,26 +2,77 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entrenamiento Trackpad</title>
 
 <style>
 body {
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   text-align: center;
-  background: #f5f5f5;
+  background: #f3f3f3;
+  margin: 0;
+  padding: 20px;
+  color: #222;
 }
 
-h1 { color: #333; }
+h1 {
+  margin-bottom: 40px;
+}
 
-.box {
-  width: 300px;
-  height: 200px;
-  background: #ccc;
-  margin: 20px auto;
-  border-radius: 20px;
+.ejercicio {
+  margin-bottom: 70px;
+}
+
+.monitor {
+  width: 360px;
+  margin: 0 auto 20px auto;
+}
+
+.pantalla {
+  width: 360px;
+  height: 220px;
+  background: #d9d9d9;
+  border: 10px solid #222;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.monitor-ok .pantalla {
+  background: #c8f7c5;
+}
+
+.pie-monitor {
+  width: 40px;
+  height: 28px;
+  background: #444;
+  margin: 0 auto;
+}
+
+.base-monitor {
+  width: 120px;
+  height: 14px;
+  background: #222;
+  margin: 0 auto;
+}
+
+.texto-monitor {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.subtexto-monitor {
+  font-size: 18px;
+  margin-top: 10px;
+  color: #444;
+}
+
+.flecha {
+  font-size: 28px;
+  margin: 15px 0;
 }
 
 .button {
@@ -29,56 +80,116 @@ h1 { color: #333; }
   color: white;
   padding: 20px;
   border-radius: 15px;
-  cursor: pointer;
   font-size: 20px;
+  cursor: pointer;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
 .scroll-box {
-  width: 300px;
-  height: 150px;
+  width: 260px;
+  height: 140px;
   overflow: auto;
   background: white;
-  margin: 20px auto;
-  padding: 10px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  text-align: left;
+}
+
+.resultado {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+/* BOTÓN FINAL */
+.btn-final {
+  display: none;
+  margin-top: 40px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  background: #555;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
 }
 </style>
-
 </head>
 
 <body>
 
 <h1>Entrenamiento Trackpad</h1>
 
-<!-- EJERCICIO 1 -->
-<h2>1. Mover el cursor</h2>
-<div class="box">
-  Mové el cursor acá
+<!-- 1 -->
+<div class="ejercicio">
+  <div class="monitor">
+    <div class="pantalla">
+      <div>
+        <div class="texto-monitor">Mové el cursor</div>
+        <div class="subtexto-monitor">Hacelo en tu computadora</div>
+      </div>
+    </div>
+    <div class="pie-monitor"></div>
+    <div class="base-monitor"></div>
+  </div>
 </div>
 
-<!-- EJERCICIO 2 -->
-<h2>2. Hacer clic</h2>
-<div class="button" onclick="clic()">
-  HACÉ CLIC
+<!-- 2 -->
+<div class="ejercicio">
+  <div class="monitor" id="monitor-clic">
+    <div class="pantalla">
+      <div>
+        <div class="texto-monitor">Hacé clic</div>
+        <div class="subtexto-monitor">Tocá el botón</div>
+      </div>
+    </div>
+    <div class="pie-monitor"></div>
+    <div class="base-monitor"></div>
+  </div>
+
+  <div class="flecha">⬇</div>
+
+  <div class="button" onclick="clic()">
+    Tocá con un dedo
+  </div>
+
+  <p id="resultado" class="resultado"></p>
 </div>
 
-<p id="resultado"></p>
+<!-- 3 -->
+<div class="ejercicio" id="scroll">
+  <div class="monitor">
+    <div class="pantalla">
+      <div>
+        <div class="texto-monitor">Deslizá dos dedos</div>
+        <div class="subtexto-monitor">Bajá y subí</div>
+      </div>
+    </div>
+    <div class="pie-monitor"></div>
+    <div class="base-monitor"></div>
+  </div>
 
-<!-- EJERCICIO 3 -->
-<h2>3. Scroll</h2>
-<div class="scroll-box">
-  <p>Deslizá dos dedos para bajar</p>
-  <p style="margin-top:200px;">Ahora subí</p>
+  <div class="flecha">⬇</div>
+
+  <div class="scroll-box">
+    <p>Bajá con dos dedos.</p>
+    <p style="margin-top:200px;">Ahora subí.</p>
+  </div>
 </div>
 
-<!-- CONFETTI -->
+<!-- BOTÓN FINAL -->
+<button onclick="reiniciar()" id="btn-final" class="btn-final">
+  Reiniciar ejercicio
+</button>
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <script>
 let puntos = 0;
 
 function clic() {
-
-  // 🔴 BLOQUEA después de 3
   if (puntos >= 3) return;
 
   puntos++;
@@ -92,27 +203,31 @@ function clic() {
   document.getElementById("resultado").innerHTML =
     mensaje + " ⭐ Puntos: " + puntos;
 
-  // cambiar color
-  const boton = document.querySelector(".button");
-  boton.style.background = "#4CAF50";
-
-  setTimeout(() => {
-    boton.style.background = "green";
-  }, 300);
-
-  // confetti 🎉
   confetti({
     particleCount: 80,
-    spread: 90,
-    origin: { y: 0.6 }
+    spread: 90
   });
 
-  // 🟣 mensaje final
   if (puntos >= 3) {
     document.getElementById("resultado").innerHTML =
       "🎉 ¡Ejercicio completado!";
-    boton.style.background = "gray";
+
+    document.getElementById("monitor-clic").classList.add("monitor-ok");
+
+    document.getElementById("btn-final").style.display = "inline-block";
+
+    document.getElementById("scroll").scrollIntoView({
+      behavior: "smooth"
+    });
   }
+}
+
+function reiniciar() {
+  puntos = 0;
+  document.getElementById("resultado").innerHTML = "";
+  document.getElementById("monitor-clic").classList.remove("monitor-ok");
+  document.getElementById("btn-final").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 </script>
 
